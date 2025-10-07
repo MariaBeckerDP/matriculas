@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrículas Infly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+  <div id="app">
+    <main>
+      <div class="main-container">
+
+        <!-- <div class="back">
+          <img src="assets/icons/ArrowLeft.svg" alt="ícone para esquerda">
+          <span>Voltar</span>
+        </div> -->
+
+        <h1>Formulário de matrícula</h1>
+        <p>Preencha os dados abaixo para matricular seu filho na Escola Infly.</p>
+
+        <form method="POST" action="cadastrar.php">
+          <fieldset class="child-info">
+            <legend>Informações da criança</legend>
+
+            <div class="input-wrapper">
+              <label for="fullname">Nome completo</label>
+              <input id="fullname" type="text" name="nome" placeholder="Qual o nome da criança?">
+            </div>
+
+            <div class="input-wrapper">
+              <label for="birth">Data de nascimento</label>
+              <input id="birth" type="date" name="data_nasc" lang="pt-BR">
+            </div>
+
+            <div class="select-wrapper">
+              <label for="gender">Sexo</label>
+              <select id="gender" name="sexo">
+                <option value="F">Feminino</option>
+                <option value="M">Masculino</option>
+                <option value="O">Prefiro não responder</option>
+              </select>
+            </div>
+
+            <!-- <div class="textarea-wrapper">
+              <label for="medical-info">Informações médicas</label>
+              <textarea id="medical-info" name="" cols="30" rows="5" placeholder="A criança possui alguma condição médica que a escola deve estar ciente? (Se sim, especifique)">                
+              </textarea>
+            </div> -->
+
+            <!-- <div class="droparea-wrapper">
+              <label for="birth-file">Certidão de nascimento</label>
+              <div class="dropzone">
+                <input id="birth-file" type="file" name="">
+                <img src="assets/icons/CloudUpload.svg" alt="Cloud upload">
+                <p>Clique aqui para <br> selecionar arquivos</p>
+              </div>
+            </div> -->
+
+          </fieldset>
+
+          <fieldset class="address">
+            <legend>Endereço residencial</legend>
+
+            <!-- <div class="input-wrapper flex-2">
+              <label for="cep">CEP</label>
+              <input id="cep" type="text" name="cep" placeholder="99999-999">
+            </div> -->
+
+            <div class="flex">
+              <div class="input-wrapper flex-1">
+                <label for="street">Rua</label>
+                <input id="street" type="text" name="rua" value="">
+              </div>
+
+              <div class="input-wrapper flex-1">
+                <label for="number">Número</label>
+                <input id="number" type="number" name="numero">
+              </div>
+            </div>
+
+            <div class="flex">
+              <div class="input-wrapper flex-1">
+                <label for="city">Cidade</label>
+                <input id="city" type="text" name="cidade_id" value="Tupanciretã">
+              </div>
+
+              <div class="input-wrapper flex-1">
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado">
+                  <option value="AC">Acre</option>
+                  <option value="AL">Alagoas</option>
+                  <option value="AP">Amapá</option>
+                  <option value="AM">Amazonas</option>
+                  <option value="BA">Bahia</option>
+                  <option value="CE">Ceará</option>
+                  <option value="DF">Distrito Federal</option>
+                  <option value="ES">Espírito Santo</option>
+                  <option value="GO">Goiás</option>
+                  <option value="MA">Maranhão</option>
+                  <option value="MT">Mato Grosso</option>
+                  <option value="MS">Mato Grosso do Sul</option>
+                  <option value="MG">Minas Gerais</option>
+                  <option value="PA">Pará</option>
+                  <option value="PB">Paraíba</option>
+                  <option value="PR">Paraná</option>
+                  <option value="PE">Pernambuco</option>
+                  <option value="PI">Piauí</option>
+                  <option value="RJ">Rio de Janeiro</option>
+                  <option value="RN">Rio Grande do Norte</option>
+                  <option value="RS" selected>Rio Grande do Sul</option>
+                  <option value="RO">Rondônia</option>
+                  <option value="RR">Roraima</option>
+                  <option value="SC">Santa Catarina</option>
+                  <option value="SP">São Paulo</option>
+                  <option value="SE">Sergipe</option>
+                  <option value="TO">Tocantins</option>
+                  <option value="EX">Estrangeiro</option>
+              </select>
+              </div>
+            </div>
+
+          </fieldset>
+
+          <fieldset class="guardian">
+            <legend>Informações do Responsável</legend>
+
+            <div class="input-wrapper">
+              <label for="guardian">Nome do responsável</label>
+              <input id="guardian" type="text" name="nome_resp">
+              <small>Principal responsável legal e contato de emergência</small>
+            </div>
+
+            <div class="input-wrapper">
+              <label for="phone">Telefone</label>
+              <input id="phone" type="tel" name="fone_resp" placeholder="(55) 91234-5678" maxlength="15">
+            </div>
+
+            <div class="input-wrapper">
+              <label for="email">E-mail</label>
+              <input id="email" type="email" name="email_resp" required>
+              <div class="error">
+                <img src="assets/icons/AlertCircle.svg" alt="Ícone de erro">
+                <span>Insira um e-mail válido</span>
+              </div>
+            </div>
+
+          </fieldset>
+
+          <fieldset class="enroll-options">
+            <legend>Opções de matrícula</legend>
+
+            <div class="input-wrapper">
+              <label for="guardian">Já fez Inglês alguma vez?</label>              
+              <div class="radio-wrapper">                
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="study-yes" type="radio" name="study-previously" value="Sim">
+                  <img src="assets/icons/CheckFat.svg" alt="Checked">
+                  <label for="study-yes">Sim</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="study-no" type="radio" name="study-previously" value="Não">
+                  <img src="assets/icons/XLogo.svg" alt="XLogo">
+                  <label for="study-no">Não</label>
+                </div>
+              </div>              
+            </div>
+
+            <div class="input-wrapper">
+              <label for="guardian">Qual sua preferência de modalidade?</label>              
+              <div class="radio-wrapper">                
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="modality-presencial" type="radio" name="modality" value="1">
+                  <img src="assets/icons/ChalkboardTeacher.svg" alt="ChalkboardTeacher">
+                  <label for="modality-presencial">Presencial</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="modality-online" type="radio" name="modality" value="2">
+                  <img src="assets/icons/DesktopTower.svg" alt="XLogo">
+                  <label for="modality-online">On-line</label>
+                </div>
+              </div>              
+            </div>
+
+            <div class="input-wrapper">
+              <label for="guardian">Selecione os turnos de estudos</label>
+              
+              <div class="radio-wrapper">                
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="monday-morning" type="checkbox" name="study-shift" value="monday-morning">
+                  <img src="assets/icons/SunCloud.svg" alt="Nuvem e sol">
+                  <label for="monday-morning">Manhã <br> Segunda-feira</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="monday-afterning" type="checkbox" name="study-shift" value="monday-afterning">
+                  <img src="assets/icons/Sun.svg" alt="Icone de sol">
+                  <label for="monday-afterning">Tarde <br> Segunda-feira</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="monday-evening" type="checkbox" name="study-shift" value="monday-evening">
+                  <img src="assets/icons/Sun.svg" alt="Icone de sol">
+                  <label for="monday-evening">Noite <br> Segunda-feira</label>
+                </div>
+              </div> 
+              
+              <div class="radio-wrapper">                
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="tuesday-morning" type="checkbox" name="study-shift" value="tuesday-morning">
+                  <img src="assets/icons/SunCloud.svg" alt="Nuvem e sol">
+                  <label for="tuesday-morning">Manhã <br> Terça-feira</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="tuesday-afterning" type="checkbox" name="study-shift" value="tuesday-afterning">
+                  <img src="assets/icons/Sun.svg" alt="Icone de sol">
+                  <label for="tuesday-afterning">Tarde <br> Terça-feira</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="tuesday-evening" type="checkbox" name="study-shift" value="tuesday-evening">
+                  <img src="assets/icons/Sun.svg" alt="Icone de sol">
+                  <label for="tuesday-evening">Noite <br> Terça-feira</label>
+                </div>
+              </div>
+              
+              <div class="radio-wrapper">                
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="wednesday-morning" type="checkbox" name="study-shift" value="wednesday-morning">
+                  <img src="assets/icons/SunCloud.svg" alt="Nuvem e sol">
+                  <label for="wednesday-morning">Manhã <br> Quarta-feira</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="wednesday-afterning" type="checkbox" name="study-shift" value="wednesday-afterning">
+                  <img src="assets/icons/Sun.svg" alt="Icone de sol">
+                  <label for="wednesday-afterning">Tarde <br> Quarta-feira</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="wednesday-evening" type="checkbox" name="study-shift" value="wednesday-evening">
+                  <img src="assets/icons/Sun.svg" alt="Icone de sol">
+                  <label for="wednesday-evening">Noite <br> Quarta-feira</label>
+                </div>
+              </div>
+
+              <div class="radio-wrapper">                
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="thursday-morning" type="checkbox" name="study-shift" value="thursday-morning">
+                  <img src="assets/icons/SunCloud.svg" alt="Nuvem e sol">
+                  <label for="thursday-morning">Manhã <br> Quinta-feira</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="thursday-afterning" type="checkbox" name="study-shift" value="thursday-afterning">
+                  <img src="assets/icons/Sun.svg" alt="Icone de sol">
+                  <label for="thursday-afterning">Tarde <br> Quinta-feira</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="thursday-evening" type="checkbox" name="study-shift" value="thursday-evening">
+                  <img src="assets/icons/Sun.svg" alt="Icone de sol">
+                  <label for="thursday-evening">Noite <br> Quinta-feira</label>
+                </div>
+              </div>
+
+              <div class="radio-wrapper">                
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="friday-morning" type="checkbox" name="study-shift" value="friday-morning">
+                  <img src="assets/icons/SunCloud.svg" alt="Nuvem e sol">
+                  <label for="friday-morning">Manhã <br> Sexta-feira</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="friday-afterning" type="checkbox" name="study-shift" value="friday-afterning">
+                  <img src="assets/icons/Sun.svg" alt="Icone de sol">
+                  <label for="friday-afterning">Tarde <br> Sexta-feira</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="friday-evening" type="checkbox" name="study-shift" value="friday-evening">
+                  <img src="assets/icons/Sun.svg" alt="Icone de sol">
+                  <label for="friday-evening">Noite <br> Sexta-feira</label>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- <div class="input-wrapper">
+              <label for="guardian">Quais dias seu filho tem disponibilidade?</label>
+
+              <div class="radio-wrapper">
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="monday" type="radio" name="available-day" value="monday">
+                  <img src="assets/icons/CalendarDot.svg" alt="Ícone de CalendarDot">
+                  <label for="monday">Segunda</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="tuesday" type="radio" name="available-day" value="tuesday">
+                  <img src="assets/icons/Notebook.svg" alt="Ícone de Notebook">
+                  <label for="tuesday">Terça</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="wednesday" type="radio" name="available-day" value="wednesday">
+                  <img src="assets/icons/Alarm.svg" alt="Ícone de Alarm">
+                  <label for="wednesday">Quarta</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="thursday" type="radio" name="available-day" value="thursday">
+                  <img src="assets/icons/Sunglasses.svg" alt="Ícone de Sunglasses">
+                  <label for="thursday">Quinta</label>
+                </div>
+                <div class="radio-inner">
+                  <div class="radio-image"></div>
+                  <input id="friday" type="radio" name="available-day" value="friday">
+                  <img src="assets/icons/Confetti.svg" alt="Ícone de Confetti">
+                  <label for="friday">Sexta</label>
+                </div>
+              </div>
+            </div> -->
+
+            <div class="terms-wrapper input-wrapper checkbox-wrapper">
+              <div class="checkbox-image"></div>
+              <input id="terms" type="checkbox" name="terms">
+              <label for="terms">
+                Declaro que li e concordo com os <a href="#">Termos e Condições</a> e com a <a href="#">Política de Privacidade</a> da escola Estrela do Amanhã. 
+              </label>
+            </div>
+
+          </fieldset>
+
+          <div class="actions-wrapper">
+            <!-- <button type="button" class="btn-secondary">Salvar respostas</button> -->
+            <button type="submit" class="btn-primary">Fazer matrícula</button>
+          </div>
+        </form>
+
+      </div>
+    </main>
+
+    <aside>
+      <div class="aside-container">
+        <header>
+          <img src="assets/LogoInflyNormal.png" alt="Logo escola">
+          <h2>Porque cada momento de <span>aprendizado</span> conta</h2>
+          <p>Inscreva seu filho em nossa escola e veja-o florescer em um ambiente acolhedor, seguro e estimulante.</p>
+        </header>
+
+        <img src="assets/Illustration.svg" alt="Ilustração lúdica">
+      </div>
+    </aside>
+  </div>
+</body>
+<script>
+(function(){
+  const input = document.getElementById('phone');
+
+  function formatPhone(value){
+    if (!value) return '';
+    let d = value.replace(/\D/g, ''); // só dígitos
+
+    // limita ao máximo de 11 dígitos (DDD + 9)
+    if (d.length > 11) d = d.slice(0, 11);
+
+    if (d.length <= 2) return '(' + d;
+    
+    const ddd = d.slice(0, 2);
+    const rest = d.slice(2);
+
+    if (rest.length <= 4) {
+      return `(${ddd}) ${rest}`;
+    }
+
+    const part1 = rest.slice(0, rest.length - 4);
+    const part2 = rest.slice(-4);
+    return `(${ddd}) ${part1}-${part2}`;
+  }
+
+  // mantém o cursor na posição certa
+  function setCursorByDigits(el, digitIndex) {
+    const val = el.value;
+    let digits = 0, pos = 0;
+    while (pos < val.length && digits < digitIndex) {
+      if (/\d/.test(val[pos])) digits++;
+      pos++;
+    }
+    el.setSelectionRange(pos, pos);
+  }
+
+  function onInput() {
+    const old = input.value;
+    const start = input.selectionStart || 0;
+    const digitsBefore = (old.slice(0, start).match(/\d/g) || []).length;
+
+    const formatted = formatPhone(old);
+    input.value = formatted;
+
+    setCursorByDigits(input, digitsBefore);
+  }
+
+  input.addEventListener('input', onInput);
+
+  // trata colagem limpa
+  input.addEventListener('paste', function(e){
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text') || '';
+    input.value = formatPhone(text);
+  });
+})();
+</script>
+</html>
