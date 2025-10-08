@@ -1,77 +1,103 @@
 <?php
-// cadastrar.php
+date_default_timezone_set('America/Sao_Paulo');
 
-// 1️⃣ Conexão com o banco
-$host = "localhost";
-$user = "root";
-$pass = "";
-$dbname = "matriculas";
-
-$conn = new mysqli($host, $user, $pass, $dbname);
+// Conexão com o banco
+$conn = new mysqli('localhost', 'root', '', 'matriculas');
 if ($conn->connect_error) {
     die("Falha na conexão: " . $conn->connect_error);
 }
 
-// 2️⃣ Pega os dados do formulário
-$nome = $_POST['nome'] ?? '';
-$data_nasc = $_POST['data_nasc'] ?? null;
-$sexo = $_POST['sexo'] ?? null;
+// Pegando os dados do formulário
+$nome = $_POST['nome'];
+$data_nasc = $_POST['data_nasc'];
+$sexo = $_POST['sexo'];
 
-$nome_resp = $_POST['nome_resp'] ?? '';
-$fone_resp = $_POST['fone_resp'] ?? '';
-$email_resp = $_POST['email_resp'] ?? '';
+$nome_resp = $_POST['nome_resp'];
+$fone_resp = $_POST['fone_resp'];
+$email_resp = $_POST['email_resp'];
 
-// Para simplificar, valores padrão para campos obrigatórios restantes
-$tipo_cliente_id = 1;  // Exemplo, muda se necessário
-$combo_resp = 'N';      // Exemplo
-$tipo_cliente_id_resp = 1;  // Exemplo
-$documento = 'DOC000000';   // Coloca um número aleatório ou fixo
-$documento_resp = 'DOCRESP000000'; // Mesma coisa
-$created_at = date("Y-m-d H:i:s");
+// Endereço
+$rua = $_POST['rua'];
+$numero = $_POST['numero'];
+$cidade_id = $_POST['cidade_id']; // Aqui, se for nome da cidade, precisaria converter pra id real
 
-// 3️⃣ Inserindo na tabela pessoa
-$sqlPessoa = "INSERT INTO pessoa (
-    tipo_cliente_id, nome, documento, combo_resp, nome_resp, tipo_cliente_id_resp, documento_resp, fone_resp, email_resp, data_nasc, sexo, created_at
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+// Matrícula / opções
+$study_previously = $_POST['study-previously'] ?? 'Não';
+$modality = $_POST['modality'] ?? 1;
 
-$stmtPessoa = $conn->prepare($sqlPessoa);
-$stmtPessoa->bind_param(
-    "isssssssssss",
-    $tipo_cliente_id, $nome, $documento, $combo_resp, $nome_resp, $tipo_cliente_id_resp, $documento_resp, $fone_resp, $email_resp, $data_nasc, $sexo, $created_at
+// Datas disponíveis do aluno (está vindo do checkbox study-shift)
+$study_shift = $_POST['study-shift'] ?? [];
+if (!is_array($study_shift)) {
+    $study_shift = [$study_shift]; // transforma em array se for string
+}
+$observacao = "Disponibilidade: " . implode(", ", $study_shift);
+
+
+// Outras informações fixas ou default
+$tipo_cliente_id = 1;
+$categoria_cliente_id = 2;
+$combo_resp = 'N';
+$tipo_cliente_id_resp = 0;
+$documento = 'DOC000000';  // Pode gerar dinamicamente se precisar
+$documento_resp = 'DOCRESP000000';
+$created_at = date('Y-m-d H:i:s');
+
+// Inserindo na tabela pessoa
+$stmt = $conn->prepare("
+    INSERT INTO pessoa 
+    (tipo_cliente_id, categoria_cliente_id, nome, documento, data_nasc, sexo, combo_resp, nome_resp, tipo_cliente_id_resp, documento_resp, email_resp, fone_resp, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+");
+$stmt->bind_param("iisssssisisss", 
+    $tipo_cliente_id, $categoria_cliente_id, $nome, $documento, $data_nasc, $sexo, $combo_resp, $nome_resp, $tipo_cliente_id_resp, $documento_resp, $email_resp, $fone_resp, $created_at
 );
 
-if ($stmtPessoa->execute()) {
-    // Pega o ID da pessoa recém inserida
-    $pessoa_id = $conn->insert_id;
+if($stmt->execute()) {
+    $pessoa_id = $stmt->insert_id; // pega o id da pessoa inserida
 
-    // 4️⃣ Inserindo endereço na tabela pessoa_endereco
-    $cidade_id = 1; // Exemplo, muda conforme cidade
-    $rua = $_POST['rua'] ?? '';
-    $numero = $_POST['numero'] ?? '';
-    $cep = $_POST['cep'] ?? null; // Se não tiver, deixa null
-    $bairro = $_POST['bairro'] ?? null;
-    $estado = $_POST['estado'] ?? null;
-    $created_at_endereco = date("Y-m-d H:i:s");
+    // Inserindo endereço
+    $stmt_end = $conn->prepare("
+        INSERT INTO pessoa_endereco 
+        (pessoa_id, cidade_id, rua, numero, created_at)
+        VALUES (?, ?, ?, ?, ?)
+    ");
+    $stmt_end->bind_param("iisss", $pessoa_id, $cidade_id, $rua, $numero, $created_at);
+    $stmt_end->execute();
 
-    $sqlEndereco = "INSERT INTO pessoa_endereco (
-        pessoa_id, cidade_id, rua, numero, cep, bairro, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?)";
+    // Criando negociação
+    $vendedor_id = 1; // ajuste conforme necessário
+    $origem_contato_id = 1;
+    $etapa_negociacao_id = 1;
+    $data_inicio = date('Y-m-d H:i:s');
+    $valor_total = 0;
+    $mes = date('m');
+    $ano = date('Y');
 
-    $stmtEndereco = $conn->prepare($sqlEndereco);
-    $stmtEndereco->bind_param(
-        "iisssss",
-        $pessoa_id, $cidade_id, $rua, $numero, $cep, $bairro, $created_at_endereco
-    );
+    $stmt_neg = $conn->prepare("
+        INSERT INTO negociacao
+        (cliente_id, vendedor_id, origem_contato_id, etapa_negociacao_id, data_inicio, valor_total, mes, ano, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ");
+    $stmt_neg->bind_param("iiiisiiis", $pessoa_id, $vendedor_id, $origem_contato_id, $etapa_negociacao_id, $data_inicio, $valor_total, $mes, $ano, $created_at);
+    $stmt_neg->execute();
 
-    if ($stmtEndereco->execute()) {
-        echo "Cadastro realizado com sucesso! 🎉";
-    } else {
-        echo "Erro ao cadastrar endereço: " . $stmtEndereco->error;
-    }
+    $negociacao_id = $stmt_neg->insert_id;
 
+    // Inserindo observação da negociação
+    $dt_observacao = date('Y-m-d H:i:s');
+    $stmt_obs = $conn->prepare("
+        INSERT INTO negociacao_observacao
+        (negociacao_id, observacao, dt_observacao)
+        VALUES (?, ?, ?)
+    ");
+    $stmt_obs->bind_param("iss", $negociacao_id, $observacao, $dt_observacao);
+    $stmt_obs->execute();
+
+    echo "Cadastro e negociação criados com sucesso!";
 } else {
-    echo "Erro ao cadastrar pessoa: " . $stmtPessoa->error;
+    echo "Erro: " . $stmt->error;
 }
 
+$stmt->close();
 $conn->close();
 ?>
